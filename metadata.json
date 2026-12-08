@@ -1,0 +1,6 @@
+{
+  "name": "Media GEMAR — Misi Arsitek Taman Cilik",
+  "description": "Media pembelajaran matematika interaktif Kelas V SD (Kurikulum Merdeka) untuk menemukan konsep luas bangun datar secara menyenangkan, aktif, dan reflektif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

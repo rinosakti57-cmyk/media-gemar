@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 42%, #eff6ff 100%);
+    min-height: 100vh;
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom Range Slider untuk anak SD agar mudah digeser di desktop maupun layar sentuh */
+input[type="range"].gemar-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].gemar-slider:focus-visible {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+}
+
+input[type="range"].gemar-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 4px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.4);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].gemar-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].gemar-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 4px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.4);
+  cursor: pointer;
+}
+
+input[type="range"].gemar-slider-amber::-webkit-slider-thumb {
+  background: #f59e0b;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.45);
+}
+input[type="range"].gemar-slider-amber::-moz-range-thumb {
+  background: #f59e0b;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.45);
+}
+
+input[type="range"].gemar-slider-sky::-webkit-slider-thumb {
+  background: #0284c7;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.45);
+}
+input[type="range"].gemar-slider-sky::-moz-range-thumb {
+  background: #0284c7;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.45);
+}
+
+input[type="range"].gemar-slider-orange::-webkit-slider-thumb {
+  background: #f97316;
+  box-shadow: 0 3px 8px rgba(249, 115, 22, 0.45);
+}
+input[type="range"].gemar-slider-orange::-moz-range-thumb {
+  background: #f97316;
+  box-shadow: 0 3px 8px rgba(249, 115, 22, 0.45);
+}
+
+input[type="range"].gemar-slider-indigo::-webkit-slider-thumb {
+  background: #6366f1;
+  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.45);
+}
+input[type="range"].gemar-slider-indigo::-moz-range-thumb {
+  background: #6366f1;
+  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.45);
+}
+
+input[type="range"].gemar-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.draggable-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.draggable-handle:active {
+  cursor: grabbing;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-pop {
+  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes stampIn {
+  0% { opacity: 0; transform: scale(1.6) rotate(-12deg); }
+  70% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+.animate-stamp {
+  animation: stampIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 14px;
+  top: -20px;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 3px;
+  animation: confettiFall linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pop,
+  .confetti-piece {
+    animation: none !important;
+  }
+}
+
+/* ===================================================================== */
+/* PRINT / PDF STYLESHEET (LAPORAN & SERTIFIKAT ARSITEK TAMAN CILIK A4)  */
+/* ===================================================================== */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

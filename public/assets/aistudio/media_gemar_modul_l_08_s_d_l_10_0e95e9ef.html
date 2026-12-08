@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media GEMAR — Misi Arsitek Taman Cilik (Modul L-08 s.d. L-10)</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Nunito', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #ecfdf5 0%, #fffbeb 48%, #eff6ff 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Range Slider ramah anak SD */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 12px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 4px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(16, 185, 129, 0.4);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    input[type="range"].slider-amber::-webkit-slider-thumb {
+      background: #f59e0b;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.45);
+    }
+    input[type="range"].slider-sky::-webkit-slider-thumb {
+      background: #0ea5e9;
+      box-shadow: 0 3px 8px rgba(14, 165, 233, 0.45);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    @keyframes stampIn {
+      0% { opacity: 0; transform: scale(1.6) rotate(-12deg); }
+      70% { opacity: 1; transform: scale(0.95) rotate(-4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    }
+    .animate-stamp {
+      animation: stampIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      top: -20px;
+      z-index: 100;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-900">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER GLOBAL: Logo, Navigasi Bebas Pilih, Lencana, Audio & Reset     -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Logo Media GEMAR -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md shrink-0">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" fill="rgba(255,255,255,0.2)"/>
+              <path d="M12 22V12M22 8.5L12 12 2 8.5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-black text-base sm:text-lg leading-tight text-emerald-800">
+              Media <span class="text-amber-500">GEMAR</span>
+            </div>
+            <div class="text-[11px] font-semibold text-slate-500">
+              Misi Arsitek Taman Cilik (L-08 s.d. L-10)
+            </div>
+          </div>
+        </div>
+
+        <!-- Kontrol Kanan -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Indikator 3 Lencana + Tombol Rangkuman Misi -->
+          <button onclick="openSummaryModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm transition">
+            <span>🏅</span>
+            <span class="hidden sm:inline">Rangkuman Misi</span>
+            <span id="header-badge-count" class="px-1.5 py-0.5 text-[11px] font-extrabold bg-amber-500 text-white rounded-full">0/3</span>
+          </button>
+
+          <!-- Suara On/Off -->
+          <button id="btn-mute" onclick="toggleMute()" title="Suara Efek On/Off" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">
+            🔊
+          </button>
+
+          <!-- Reset Progres -->
+          <button onclick="openModal('modal-reset')" title="Reset Progres" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+            ↺ <span class="hidden sm:inline">Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Tab Bebas Pilih (L-08, L-09, L-10) -->
+      <nav id="pos-nav" class="flex items-center justify-center gap-2 overflow-x-auto pb-0.5">
+        <!-- Diisi JS -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA (L-08, L-09, L-10)                                       -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- L-08: SIMULASI "APA JADINYA JIKA..."                                -->
+    <!-- =================================================================== -->
+    <section id="screen-8" class="screen-section space-y-6 animate-pop">
+      <!-- Header & Dialog Maskot Gema -->
+      <div class="bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wide">
+            L-08 • Simulasi "Apa Jadinya Jika..." (Analyze &amp; Draw Conclusions)
+          </span>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+            Target Lencana: 🔬 Ilmuwan Pola
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-display font-black text-slate-800 mb-4">
+          Eksperimen Perubahan Ukuran &amp; Luas Bangun
+        </h1>
+        <div id="gema-l08" class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-amber-50/80 border border-amber-200 rounded-2xl p-4"></div>
+      </div>
+
+      <!-- Tab Pemilih 3 Eksperimen Bangun -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="tab-l08-square" onclick="switchL08Shape('square')" class="p-4 rounded-2xl border-2 text-left transition bg-emerald-50 border-emerald-500">
+          <div class="font-display font-extrabold text-emerald-900">🟩 1. Persegi</div>
+          <div class="text-xs text-emerald-700">Sisi awal = 3 satuan (pengali 1× s.d. 3×)</div>
+        </button>
+        <button id="tab-l08-triangle" onclick="switchL08Shape('triangle')" class="p-4 rounded-2xl border-2 text-left transition bg-white border-slate-200 hover:border-sky-300">
+          <div class="font-display font-extrabold text-slate-800">📐 2. Segitiga</div>
+          <div class="text-xs text-slate-500">Alas awal = 4, tinggi tetap = 3 (pengali alas 1× s.d. 3×)</div>
+        </button>
+        <button id="tab-l08-rect" onclick="switchL08Shape('rect')" class="p-4 rounded-2xl border-2 text-left transition bg-white border-slate-200 hover:border-amber-300">
+          <div class="font-display font-extrabold text-slate-800">▭ 3. Persegi Panjang</div>
+          <div class="text-xs text-slate-500">p = 3, l = 2 (2 slider pengali terpisah 1× s.d. 3×)</div>
+        </button>
+      </div>
+
+      <!-- Tantangan Prediksi Dulu (Khusus Tab Persegi sebelum slider terbuka) -->
+      <div id="l08-prediction-box" class="bg-gradient-to-r from-indigo-50 to-sky-50 rounded-3xl border-2 border-indigo-200 p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🤔</span>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Tantangan Prediksi Dulu!</span>
+            <h3 class="text-lg font-display font-extrabold text-slate-800">
+              Jika panjang sisi persegi dibuat 2 kali lebih panjang, luasnya menjadi berapa kali lipat?
+            </h3>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button type="button" onclick="submitL08Prediction(2)" data-pred="2" class="l08-pred-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-display font-extrabold text-slate-800 transition">
+            2 kali lipat
+          </button>
+          <button type="button" onclick="submitL08Prediction(4)" data-pred="4" class="l08-pred-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-display font-extrabold text-slate-800 transition">
+            4 kali lipat
+          </button>
+          <button type="button" onclick="submitL08Prediction(6)" data-pred="6" class="l08-pred-btn p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-display font-extrabold text-slate-800 transition">
+            6 kali lipat
+          </button>
+        </div>
+        <div id="l08-pred-feedback" class="hidden p-3.5 rounded-2xl text-sm font-semibold"></div>
+      </div>
+
+      <!-- Area Simulasi: Slider + Kanvas SVG Berdampingan + Grafik Batang Real-time -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-100 p-5 sm:p-6 space-y-6">
+        <!-- Panel Slider Dinamis -->
+        <div id="l08-sliders-area" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <!-- Diisi JS sesuai bangun aktif -->
+        </div>
+
+        <!-- Kanvas SVG Berdampingan + Grafik Batang -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Kanvas SVG Bangun Awal vs Bangun Baru -->
+          <div class="lg:col-span-8 bg-slate-50 rounded-2xl border-2 border-slate-200 p-3 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+              <span class="text-xs font-extrabold uppercase tracking-wide text-slate-600">Perbandingan Visual di Atas Grid Satuan</span>
+              <span id="l08-ratio-badge" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
+                Luas tetap 1× lipat
+              </span>
+            </div>
+            <div class="flex-1 flex items-center justify-center">
+              <svg id="svg-l08" viewBox="0 0 580 280" class="w-full h-auto"></svg>
+            </div>
+            <p class="text-xs text-slate-500 text-center mt-2">
+              Garis putus-putus oranye pada <strong>Bangun Baru</strong> menunjukkan berapa banyak salinan <strong>Bangun Awal</strong> yang muat di dalamnya!
+            </p>
+          </div>
+
+          <!-- Grafik Batang Real-Time -->
+          <div class="lg:col-span-4 bg-gradient-to-b from-white to-slate-50 rounded-2xl border-2 border-slate-200 p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-extrabold text-slate-800 text-base mb-1">📊 Grafik Luas Real-Time</h3>
+              <p class="text-xs text-slate-500 mb-4">Bandingkan tinggi batang luas awal vs luas baru.</p>
+            </div>
+
+            <div class="flex items-end justify-around h-48 border-b-2 border-slate-300 pb-2 px-2 gap-4">
+              <!-- Batang Awal -->
+              <div class="flex flex-col items-center justify-end h-full w-20">
+                <span id="l08-bar-init-val" class="text-sm font-display font-black text-sky-700 mb-1">9</span>
+                <div id="l08-bar-init" class="w-12 rounded-t-xl bg-gradient-to-t from-sky-500 to-sky-400 transition-all duration-300 shadow-sm" style="height: 20%;"></div>
+              </div>
+              <!-- Batang Baru -->
+              <div class="flex flex-col items-center justify-end h-full w-20">
+                <span id="l08-bar-new-val" class="text-sm font-display font-black text-emerald-700 mb-1">9</span>
+                <div id="l08-bar-new" class="w-12 rounded-t-xl bg-gradient-to-t from-emerald-600 to-emerald-400 transition-all duration-300 shadow-sm" style="height: 20%;"></div>
+              </div>
+            </div>
+            <div class="flex justify-around text-xs font-extrabold text-slate-600 pt-2">
+              <span>Bangun Awal</span>
+              <span>Bangun Baru</span>
+            </div>
+
+            <div id="l08-formula-summary" class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900 text-center">
+              Luas Awal = 9 • Luas Baru = 9
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Refleksi Mini L-08 -->
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl shadow-md border-2 border-amber-200 p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💡</span>
+          <h3 class="text-xl font-display font-extrabold text-amber-900">Kartu Refleksi Mini — "Aha! Ternyata..."</h3>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-3.5 space-y-2">
+          <div class="text-sm font-semibold text-slate-600 italic">
+            "Aha! Ternyata jika ukuran sisi persegi digandakan 2 kali, luasnya menjadi..."
+          </div>
+          <textarea id="l08-reflection" rows="2" placeholder="Tuliskan penemuan polamu di sini (contoh: menjadi 4 kali lipat karena 2 × 2 = 4)..." class="w-full rounded-xl border border-slate-200 focus:border-amber-500 p-2.5 text-sm outline-none"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="selectMood('l08', 'Paham Banget')" data-mood="Paham Banget" class="mood-btn-l08 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">😄 Paham Banget</button>
+          <button type="button" onclick="selectMood('l08', 'Lumayan Paham')" data-mood="Lumayan Paham" class="mood-btn-l08 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">🙂 Lumayan Paham</button>
+          <button type="button" onclick="selectMood('l08', 'Masih Agak Bingung')" data-mood="Masih Agak Bingung" class="mood-btn-l08 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">🤔 Masih Agak Bingung</button>
+        </div>
+        <div id="l08-err" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold"></div>
+        <div class="flex justify-end">
+          <button onclick="completeL08()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base shadow-lg transition flex items-center gap-2">
+            <span>🔬</span> Klaim Lencana "Ilmuwan Pola"
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- L-09: LAB DEKOMPOSISI BANGUN GABUNGAN                               -->
+    <!-- =================================================================== -->
+    <section id="screen-9" class="screen-section hidden space-y-6 animate-pop">
+      <!-- Header & Maskot Gema -->
+      <div class="bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold uppercase tracking-wide">
+            L-09 • Lab Dekomposisi Bangun Gabungan (Integrate / Synthesize)
+          </span>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+            Target Lencana: 🏗️ Arsitek Andal
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-display font-black text-slate-800 mb-4">
+          Merancang &amp; Memecah Denah Taman Gabungan
+        </h1>
+        <div id="gema-l09" class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-sky-50/80 border border-sky-200 rounded-2xl p-4"></div>
+      </div>
+
+      <!-- Tab Pemilih 2 Denah Taman -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="tab-l09-d1" onclick="switchL09Plan(1)" class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-emerald-50 border-emerald-500">
+          <div>
+            <div class="font-display font-extrabold text-emerald-900">🌿 Denah 1: Taman Bentuk L</div>
+            <div class="text-xs text-emerald-700">2 sisi tersembunyi (?) • 3 strategi potong/bingkai</div>
+          </div>
+          <span id="l09-status-d1" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-600">Belum</span>
+        </button>
+        <button id="tab-l09-d2" onclick="switchL09Plan(2)" class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-white border-slate-200 hover:border-sky-300">
+          <div>
+            <div class="font-display font-extrabold text-slate-800">🏡 Denah 2: Taman Gazebo (Rumah)</div>
+            <div class="text-xs text-slate-500">1 sisi tersembunyi (?) • 2 strategi potong/bingkai</div>
+          </div>
+          <span id="l09-status-d2" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-600">Belum</span>
+        </button>
+      </div>
+
+      <!-- Workspace Lab Dekomposisi: Kiri Kanvas SVG, Kanan 3 Langkah Interaktif -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Kanvas SVG Denah -->
+        <div class="lg:col-span-6 bg-white rounded-3xl shadow-md border border-slate-100 p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 id="l09-plan-title" class="font-display font-extrabold text-lg text-slate-800">Denah 1: Taman Bentuk L</h3>
+            <span id="l09-tool-badge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Mode: Denah Utuh</span>
+          </div>
+          <div class="flex-1 flex items-center justify-center bg-slate-50 rounded-2xl border-2 border-slate-200 p-3">
+            <svg id="svg-l09" viewBox="0 0 420 330" class="w-full h-auto max-h-[340px]"></svg>
+          </div>
+        </div>
+
+        <!-- Panel 3 Langkah Interaktif -->
+        <div class="lg:col-span-6 space-y-4">
+          <!-- Langkah 1: Temukan Sisi Tersembunyi -->
+          <div class="bg-white rounded-3xl shadow-md border border-slate-100 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">Langkah 1 • Sisi Tersembunyi (?)</span>
+              <span id="l09-s1-badge" class="text-xs font-bold text-slate-400">Menunggu</span>
+            </div>
+            <div id="l09-hidden-form" class="space-y-3">
+              <!-- Diisi JS sesuai denah -->
+            </div>
+            <div id="l09-s1-fb" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+          </div>
+
+          <!-- Langkah 2: Pilih Strategi Alat Potong / Bingkai -->
+          <div class="bg-white rounded-3xl shadow-md border border-slate-100 p-5 space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-extrabold">Langkah 2 • Pilih Strategi Alat Potong / Bingkai</span>
+            <p class="text-xs text-slate-500">Klik alat di bawah untuk melihat garis bantu &amp; warna pemecahan pada denah!</p>
+            <div id="l09-tools-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <!-- Diisi JS -->
+            </div>
+          </div>
+
+          <!-- Langkah 3: Kalkulator Parsial per Warna -->
+          <div class="bg-white rounded-3xl shadow-md border border-slate-100 p-5 space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">Langkah 3 • Kalkulator Parsial per Warna</span>
+            <div id="l09-calc-form" class="space-y-3">
+              <!-- Diisi JS -->
+            </div>
+            <div id="l09-s3-fb" class="hidden p-3 rounded-xl text-xs sm:text-sm font-semibold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Refleksi Mini L-09 -->
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl shadow-md border-2 border-amber-200 p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💡</span>
+          <h3 class="text-xl font-display font-extrabold text-amber-900">Kartu Refleksi Mini — "Aha! Ternyata..."</h3>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-3.5 space-y-2">
+          <div class="text-sm font-semibold text-slate-600 italic">
+            "Aha! Ternyata untuk menghitung luas bangun gabungan yang bentuknya rumit, aku bisa..."
+          </div>
+          <textarea id="l09-reflection" rows="2" placeholder="Tuliskan strategi favoritmu (memotong menjadi bangun dasar atau membungkus lalu mengurangi)..." class="w-full rounded-xl border border-slate-200 focus:border-amber-500 p-2.5 text-sm outline-none"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="selectMood('l09', 'Paham Banget')" data-mood="Paham Banget" class="mood-btn-l09 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">😄 Paham Banget</button>
+          <button type="button" onclick="selectMood('l09', 'Lumayan Paham')" data-mood="Lumayan Paham" class="mood-btn-l09 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">🙂 Lumayan Paham</button>
+          <button type="button" onclick="selectMood('l09', 'Masih Agak Bingung')" data-mood="Masih Agak Bingung" class="mood-btn-l09 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">🤔 Masih Agak Bingung</button>
+        </div>
+        <div id="l09-err" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold"></div>
+        <div class="flex justify-end">
+          <button onclick="completeL09()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base shadow-lg transition flex items-center gap-2">
+            <span>🏗️</span> Klaim Lencana "Arsitek Andal"
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- L-10: MODE "DETEKTIF KESALAHAN"                                     -->
+    <!-- =================================================================== -->
+    <section id="screen-10" class="screen-section hidden space-y-6 animate-pop">
+      <!-- Header & Maskot Gema -->
+      <div class="bg-white rounded-3xl shadow-md border border-emerald-100 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold uppercase tracking-wide">
+            L-10 • Mode "Detektif Kesalahan" (Evaluate &amp; Justify)
+          </span>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+            Target Lencana: 🕵️ Detektif Geometri
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-display font-black text-slate-800 mb-4">
+          Temukan &amp; Perbaiki Kesalahan Hitungan!
+        </h1>
+        <div id="gema-l10" class="flex flex-col sm:flex-row items-center sm:items-start gap-4 bg-rose-50/70 border border-rose-200 rounded-2xl p-4"></div>
+      </div>
+
+      <!-- Tab Pemilih 2 Kasus Detektif -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="tab-l10-c1" onclick="switchL10Case(1)" class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-rose-50 border-rose-400">
+          <div>
+            <div class="font-display font-extrabold text-rose-900">🔍 Kasus 1: Taman Jajar Genjang</div>
+            <div class="text-xs text-rose-700">Bandingkan langkah kerja Raka vs Sinta</div>
+          </div>
+          <span id="l10-status-c1" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-600">Belum</span>
+        </button>
+        <button id="tab-l10-c2" onclick="switchL10Case(2)" class="p-4 rounded-2xl border-2 text-left transition flex items-center justify-between bg-white border-slate-200 hover:border-rose-300">
+          <div>
+            <div class="font-display font-extrabold text-slate-800">🔍 Kasus 2: Taman Persegi + Segitiga</div>
+            <div class="text-xs text-slate-500">Bandingkan langkah kerja Budi vs Dina</div>
+          </div>
+          <span id="l10-status-c2" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-600">Belum</span>
+        </button>
+      </div>
+
+      <!-- Ilustrasi SVG Kasus Aktif -->
+      <div class="bg-white rounded-3xl shadow-md border border-slate-100 p-5 flex flex-col items-center">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2" id="l10-case-subtitle">
+          Bukti Gambar — Kasus 1: Taman Jajar Genjang
+        </div>
+        <div class="w-full max-w-md bg-slate-50 rounded-2xl border border-slate-200 p-3">
+          <svg id="svg-l10" viewBox="0 0 380 200" class="w-full h-auto"></svg>
+        </div>
+      </div>
+
+      <!-- Split-Screen 2 Kartu Tokoh (Klik langsung baris yang salah) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="l10-cards-container">
+        <!-- Diisi JS -->
+      </div>
+
+      <!-- Panel Perbaikan & Justifikasi (Muncul setelah kesalahan ditemukan) -->
+      <div id="l10-fix-panel" class="hidden bg-gradient-to-br from-indigo-50 to-white rounded-3xl shadow-md border-2 border-indigo-200 p-6 space-y-4 animate-pop">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🛠️</span>
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Langkah 2 • Perbaikan &amp; Justifikasi Detektif</span>
+            <h3 class="text-lg font-display font-extrabold text-slate-800">Buktikan Jawaban yang Benar &amp; Pilih Alasannya!</h3>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="l10-fix-input" class="text-sm font-bold text-slate-700">Luas total taman yang benar seharusnya:</label>
+          <div class="flex items-center gap-2">
+            <input id="l10-fix-input" type="number" placeholder="?" class="w-24 rounded-xl border-2 border-indigo-300 focus:border-indigo-500 px-3 py-2 text-center font-display font-black text-lg outline-none" />
+            <span class="font-bold text-slate-600">m²</span>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-sm font-bold text-slate-700">Pilih alasan logis mengapa langkah tersebut keliru:</div>
+          <div id="l10-reasons-list" class="grid grid-cols-1 gap-2">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+
+        <div id="l10-fix-fb" class="hidden p-3 rounded-xl text-sm font-semibold"></div>
+
+        <div class="flex justify-end">
+          <button onclick="submitL10Fix()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-extrabold text-sm shadow transition">
+            ✓ Verifikasi Laporan Detektif
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Refleksi Mini L-10 -->
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl shadow-md border-2 border-amber-200 p-6 space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">💡</span>
+          <h3 class="text-xl font-display font-extrabold text-amber-900">Kartu Refleksi Mini — "Aha! Ternyata..."</h3>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200 p-3.5 space-y-2">
+          <div class="text-sm font-semibold text-slate-600 italic">
+            "Aha! Ternyata kesalahan yang paling sering terjadi saat menghitung luas bangun datar adalah..."
+          </div>
+          <textarea id="l10-reflection" rows="2" placeholder="Tuliskan pelajaran penting agar kamu tidak mengulangi kesalahan yang sama..." class="w-full rounded-xl border border-slate-200 focus:border-amber-500 p-2.5 text-sm outline-none"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="selectMood('l10', 'Paham Banget')" data-mood="Paham Banget" class="mood-btn-l10 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">😄 Paham Banget</button>
+          <button type="button" onclick="selectMood('l10', 'Lumayan Paham')" data-mood="Lumayan Paham" class="mood-btn-l10 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">🙂 Lumayan Paham</button>
+          <button type="button" onclick="selectMood('l10', 'Masih Agak Bingung')" data-mood="Masih Agak Bingung" class="mood-btn-l10 px-4 py-2 rounded-xl bg-white border-2 border-amber-200 font-bold text-sm transition">🤔 Masih Agak Bingung</button>
+        </div>
+        <div id="l10-err" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-semibold"></div>
+        <div class="flex justify-end">
+          <button onclick="completeL10()" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base shadow-lg transition flex items-center gap-2">
+            <span>🕵️</span> Klaim Lencana "Detektif Geometri"
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL RANGKUMAN MISI & MODAL RESET                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-summary" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-display font-extrabold text-xl">📋 Rangkuman Misi (L-08 s.d. L-10)</h3>
+          <p class="text-xs text-emerald-100">Koleksi Lencana Penemu &amp; Arsip Kartu Refleksi "Aha! Ternyata..."</p>
+        </div>
+        <button onclick="closeModal('modal-summary')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="summary-content" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700"></div>
+      <div class="px-6 py-4 bg-slate-50 flex justify-between items-center border-t border-slate-100 shrink-0">
+        <span class="text-xs text-slate-500">Progres tersimpan otomatis di browser (localStorage).</span>
+        <button onclick="closeModal('modal-summary')" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-reset" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-pop">
+      <div class="bg-rose-500 text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="font-display font-extrabold text-xl">↺ Reset Progres L-08 s.d. L-10?</h3>
+        <button onclick="closeModal('modal-reset')" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-6 text-sm text-slate-700">
+        Semua lencana, hasil eksperimen, dan catatan refleksi di modul L-08 s.d. L-10 akan dikembalikan ke awal. Lanjutkan?
+      </div>
+      <div class="px-6 py-4 bg-slate-50 flex justify-end gap-2">
+        <button onclick="closeModal('modal-reset')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm">Batal</button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: STATE, AUDIO, MASKOT GEMA & LOGIKA 3 LAYAR                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE & LOCALSTORAGE (kunci: gemar_l08_l10_state)
+    // =========================================================================
+    const STORAGE_KEY = 'gemar_l08_l10_state';
+
+    const DEFAULT_STATE = {
+      currentScreen: 8,
+      soundMuted: false,
+      badges: { l08: false, l09: false, l10: false },
+      l08: {
+        shape: 'square', // 'square' | 'triangle' | 'rect'
+        prediction: null, // 2 | 4 | 6
+        sqMult: 1,
+        triMult: 1,
+        rectPMult: 1,
+        rectLMult: 1,
+        tested2x: false,
+        reflectionText: '',
+        reflectionMood: '',
+        completed: false
+      },
+      l09: {
+        activePlan: 1, // 1 | 2
+        d1: { hiddenSolved: false, tool: 'none', solved: false },
+        d2: { hiddenSolved: false, tool: 'none', solved: false },
+        reflectionText: '',
+        reflectionMood: '',
+        completed: false
+      },
+      l10: {
+        activeCase: 1, // 1 | 2
+        c1: { errorFound: false, reasonSelected: '', solved: false },
+        c2: { errorFound: false, reasonSelected: '', solved: false },
+        reflectionText: '',
+        reflectionMood: '',
+        completed: false
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const p = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...p,
+          badges: { ...DEFAULT_STATE.badges, ...(p.badges || {}) },
+          l08: { ...DEFAULT_STATE.l08, ...(p.l08 || {}) },
+          l09: {
+            ...DEFAULT_STATE.l09,
+            ...(p.l09 || {}),
+            d1: { ...DEFAULT_STATE.l09.d1, ...(p.l09?.d1 || {}) },
+            d2: { ...DEFAULT_STATE.l09.d2, ...(p.l09?.d2 || {}) }
+          },
+          l10: {
+            ...DEFAULT_STATE.l10,
+            ...(p.l10 || {}),
+            c1: { ...DEFAULT_STATE.l10.c1, ...(p.l10?.c1 || {}) },
+            c2: { ...DEFAULT_STATE.l10.c2, ...(p.l10?.c2 || {}) }
+          }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO API (EFEK SUARA LEMBUT)
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(freq, dur, type = 'sine', vol = 0.1, delay = 0) {
+      if (state.soundMuted) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur);
+      } catch (e) {}
+    }
+    const playPop = () => playTone(520, 0.07, 'sine', 0.08);
+    const playError = () => { playTone(250, 0.12, 'triangle', 0.1, 0); playTone(200, 0.15, 'triangle', 0.1, 0.11); };
+    const playSuccess = () => { playTone(523, 0.1, 'sine', 0.1, 0); playTone(659, 0.1, 'sine', 0.1, 0.09); playTone(784, 0.18, 'sine', 0.12, 0.18); };
+    const playBadge = () => [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.16, 'triangle', 0.12, i * 0.08));
+
+    function toggleMute() {
+      state.soundMuted = !state.soundMuted;
+      saveState();
+      document.getElementById('btn-mute').textContent = state.soundMuted ? '🔇' : '🔊';
+      if (!state.soundMuted) playPop();
+    }
+
+    // =========================================================================
+    // 3. MASKOT GEMA (3 EKSPRESI DINAMIS: ramah, berpikir, merayakan)
+    // =========================================================================
+    function renderGemaSVG(expr = 'ramah') {
+      let eyes = `
+        <circle cx="42" cy="54" r="5" fill="#1e293b"/><circle cx="44" cy="52" r="1.8" fill="#fff"/>
+        <circle cx="78" cy="54" r="5" fill="#1e293b"/><circle cx="80" cy="52" r="1.8" fill="#fff"/>
+      `;
+      let extra = '';
+      if (expr === 'berpikir') {
+        extra = `
+          <path d="M32 43 Q42 39 50 44" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M70 44 Q78 38 88 41" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <text x="95" y="34" font-size="20" font-weight="bold" fill="#f59e0b">?</text>
+        `;
+      } else if (expr === 'merayakan') {
+        eyes = `
+          <path d="M35 55 Q42 47 49 55" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M71 55 Q78 47 85 55" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        `;
+        extra = `<text x="6" y="32" font-size="16">✨</text><text x="94" y="30" font-size="16">🌟</text>`;
+      }
+      return `
+        <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-sm">
+          <ellipse cx="22" cy="76" rx="11" ry="20" fill="#92400e" transform="rotate(14 22 76)"/>
+          <ellipse cx="98" cy="76" rx="11" ry="20" fill="#92400e" transform="rotate(-14 98 76)"/>
+          <ellipse cx="60" cy="72" rx="38" ry="38" fill="#b45309"/>
+          <ellipse cx="60" cy="83" rx="25" ry="23" fill="#fef3c7"/>
+          <circle cx="42" cy="54" r="14" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
+          <circle cx="78" cy="54" r="14" fill="#ffffff" stroke="#78350f" stroke-width="2"/>
+          ${eyes}
+          <polygon points="60,59 54,67 66,67" fill="#f59e0b"/>
+          <path d="M26 36 C26 15, 94 15, 94 36 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+          <rect x="20" y="33" width="80" height="7" rx="3.5" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+          <path d="M45 108 L45 114 M41 112 L49 112 M75 108 L75 114 M71 112 L79 112" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+          ${extra}
+        </svg>
+      `;
+    }
+
+    function setGema(id, expr, title, msg) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = `
+        ${renderGemaSVG(expr)}
+        <div class="flex-1 text-center sm:text-left">
+          <div class="font-display font-extrabold text-sm text-emerald-800 mb-0.5">${title}</div>
+          <p class="text-sm text-slate-700 leading-relaxed">${msg}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. UTILITAS UI: TOAST, MODAL, KONFETI, NAVIGASI BEBAS PILIH
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const cls = {
+        info: 'bg-slate-800 text-white',
+        success: 'bg-emerald-600 text-white',
+        badge: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white',
+        warn: 'bg-amber-600 text-white'
+      }[type] || 'bg-slate-800 text-white';
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl font-semibold text-sm animate-pop ${cls}`;
+      div.innerHTML = msg;
+      c.appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; div.style.transition = 'opacity 0.3s'; setTimeout(() => div.remove(), 320); }, 3200);
+    }
+
+    function openModal(id) { playPop(); document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function launchConfetti() {
+      const colors = ['#10b981', '#f59e0b', '#0ea5e9', '#f43f5e', '#6366f1'];
+      for (let i = 0; i < 36; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3800);
+      }
+    }
+
+    function navigateTo(screenId) {
+      playPop();
+      state.currentScreen = screenId;
+      saveState();
+
+      document.querySelectorAll('.screen-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`screen-${screenId}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderNav();
+
+      if (screenId === 8) renderL08();
+      if (screenId === 9) renderL09();
+      if (screenId === 10) renderL10();
+    }
+
+    function renderNav() {
+      const items = [
+        { id: 8, code: 'L-08', label: 'Apa Jadinya Jika...', done: state.l08.completed },
+        { id: 9, code: 'L-09', label: 'Lab Bangun Gabungan', done: state.l09.completed },
+        { id: 10, code: 'L-10', label: 'Detektif Kesalahan', done: state.l10.completed }
+      ];
+      document.getElementById('pos-nav').innerHTML = items.map(it => {
+        const active = state.currentScreen === it.id;
+        let cls = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 whitespace-nowrap ';
+        if (active) cls += 'bg-emerald-600 text-white shadow-md';
+        else cls += 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200';
+        const check = it.done ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-400/30 text-[11px] font-black">✓</span>' : '';
+        return `<button onclick="navigateTo(${it.id})" class="${cls}"><span>${it.code}</span><span>${it.label}</span>${check}</button>`;
+      }).join('');
+
+      const count = Object.values(state.badges).filter(Boolean).length;
+      document.getElementById('header-badge-count').textContent = `${count}/3`;
+    }
+
+    function selectMood(key, mood) {
+      playPop();
+      state[key].reflectionMood = mood;
+      saveState();
+      updateMoodUI(key);
+    }
+
+    function updateMoodUI(key) {
+      document.querySelectorAll(`.mood-btn-${key}`).forEach(btn => {
+        const active = btn.dataset.mood === state[key].reflectionMood;
+        btn.classList.toggle('bg-emerald-100', active);
+        btn.classList.toggle('border-emerald-500', active);
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-emerald-200', active);
+        btn.classList.toggle('bg-white', !active);
+      });
+    }
+
+    // =========================================================================
+    // 5. L-08: SIMULASI "APA JADINYA JIKA..."
+    // =========================================================================
+    function renderL08() {
+      document.getElementById('l08-reflection').value = state.l08.reflectionText || '';
+      updateMoodUI('l08');
+      updateL08Tabs();
+      updateL08PredictionUI();
+      renderL08Sliders();
+      drawL08();
+
+      if (state.l08.completed) {
+        setGema('gema-l08', 'merayakan', 'Gema • Ilmuwan Pola Hebat!', 'Kamu sudah membuktikan hubungan skala ukuran terhadap luas bangun datar. Silakan bebas bereksperimen lagi atau lanjut ke L-09 & L-10!');
+      } else if (!state.l08.prediction && state.l08.shape === 'square') {
+        setGema('gema-l08', 'berpikir', 'Gema menantangmu menebak!', 'Sebelum menggeser slider Persegi, pilih dulu tebakanmu di kotak <strong>Tantangan Prediksi</strong> di bawah ini ya!');
+      } else {
+        setGema('gema-l08', 'ramah', 'Gema • Lab Eksperimen Skala:', 'Geser slider pengali ukuran, lalu amati garis putus-putus pembagi dan grafik batang real-time di sebelah kanan!');
+      }
+    }
+
+    function switchL08Shape(sh) {
+      playPop();
+      state.l08.shape = sh;
+      saveState();
+      renderL08();
+    }
+
+    function updateL08Tabs() {
+      const sh = state.l08.shape;
+      document.getElementById('tab-l08-square').className = `p-4 rounded-2xl border-2 text-left transition ${sh === 'square' ? 'bg-emerald-50 border-emerald-500' : 'bg-white border-slate-200 hover:border-emerald-300'}`;
+      document.getElementById('tab-l08-triangle').className = `p-4 rounded-2xl border-2 text-left transition ${sh === 'triangle' ? 'bg-sky-50 border-sky-500' : 'bg-white border-slate-200 hover:border-sky-300'}`;
+      document.getElementById('tab-l08-rect').className = `p-4 rounded-2xl border-2 text-left transition ${sh === 'rect' ? 'bg-amber-50 border-amber-500' : 'bg-white border-slate-200 hover:border-amber-300'}`;
+      document.getElementById('l08-prediction-box').classList.toggle('hidden', sh !== 'square');
+    }
+
+    function submitL08Prediction(val) {
+      playPop();
+      state.l08.prediction = val;
+      saveState();
+      updateL08PredictionUI();
+      renderL08Sliders();
+      setGema('gema-l08', 'ramah', 'Gema • Prediksi Tercatat!', `Kamu menebak <strong>${val} kali lipat</strong>. Sekarang slider sudah terbuka! Geser pengali sisi Persegi ke <strong>2×</strong> untuk membuktikan tebakanmu!`);
+    }
+
+    function updateL08PredictionUI() {
+      document.querySelectorAll('.l08-pred-btn').forEach(btn => {
+        const active = parseInt(btn.dataset.pred, 10) === state.l08.prediction;
+        btn.classList.toggle('bg-indigo-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-indigo-600', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-slate-800', !active);
+      });
+
+      const fb = document.getElementById('l08-pred-feedback');
+      if (state.l08.prediction && state.l08.tested2x) {
+        if (state.l08.prediction === 4) {
+          fb.className = 'p-3.5 rounded-2xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+          fb.innerHTML = '🎉 <strong>Prediksimu TEPAT!</strong> Saat sisi persegi dikali 2, panjang dan lebarnya sama-sama dikali 2, sehingga luasnya menjadi 2 × 2 = <strong>4 kali lipat</strong>!';
+        } else {
+          fb.className = 'p-3.5 rounded-2xl text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+          fb.innerHTML = `💡 <strong>Penemuan Seru!</strong> Tadi kamu menebak ${state.l08.prediction}× lipat, tetapi simulasi membuktikan persegi awal muat <strong>4 kali</strong> di dalam persegi baru (Luas menjadi <strong>4× lipat</strong>)!`;
+        }
+        fb.classList.remove('hidden');
+      } else if (state.l08.prediction) {
+        fb.className = 'p-3.5 rounded-2xl text-sm font-semibold bg-indigo-50 border border-indigo-200 text-indigo-800';
+        fb.innerHTML = `✅ Tebakanmu (<strong>${state.l08.prediction} kali lipat</strong>) sudah dicatat! Sekarang geser slider pengali sisi ke <strong>2×</strong> di bawah untuk mengujinya.`;
+        fb.classList.remove('hidden');
+      } else {
+        fb.classList.add('hidden');
+      }
+    }
+
+    function renderL08Sliders() {
+      const area = document.getElementById('l08-sliders-area');
+      const sh = state.l08.shape;
+      if (sh === 'square') {
+        const locked = !state.l08.prediction;
+        area.innerHTML = `
+          <div class="md:col-span-2 space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="font-display font-extrabold text-sm sm:text-base text-emerald-900">
+                Pengali Panjang Sisi Persegi (sisi awal = 3 satuan)
+              </label>
+              <span class="px-3 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">${state.l08.sqMult}× (sisi = ${3 * state.l08.sqMult})</span>
+            </div>
+            <input type="range" min="1" max="3" step="1" value="${state.l08.sqMult}" ${locked ? 'disabled' : ''} class="w-full" oninput="onL08Slider('sqMult', this.value)" />
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>1× (sisi 3)</span><span>2× (sisi 6)</span><span>3× (sisi 9)</span></div>
+            ${locked ? '<p class="text-xs text-rose-600 font-bold">🔒 Pilih dulu tebakanmu pada Tantangan Prediksi di atas untuk membuka slider!</p>' : ''}
+          </div>
+        `;
+      } else if (sh === 'triangle') {
+        area.innerHTML = `
+          <div class="md:col-span-2 space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="font-display font-extrabold text-sm sm:text-base text-sky-900">
+                Pengali Alas Segitiga (alas awal = 4, tinggi TETAP = 3)
+              </label>
+              <span class="px-3 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-extrabold">${state.l08.triMult}× (alas = ${4 * state.l08.triMult})</span>
+            </div>
+            <input type="range" min="1" max="3" step="1" value="${state.l08.triMult}" class="w-full slider-sky" oninput="onL08Slider('triMult', this.value)" />
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>1× (alas 4)</span><span>2× (alas 8)</span><span>3× (alas 12)</span></div>
+          </div>
+        `;
+      } else {
+        area.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="font-display font-extrabold text-sm text-amber-900">Pengali Panjang (p awal = 3)</label>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-500 text-white text-xs font-extrabold">${state.l08.rectPMult}× (p = ${3 * state.l08.rectPMult})</span>
+            </div>
+            <input type="range" min="1" max="3" step="1" value="${state.l08.rectPMult}" class="w-full slider-amber" oninput="onL08Slider('rectPMult', this.value)" />
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>1×</span><span>2×</span><span>3×</span></div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="font-display font-extrabold text-sm text-emerald-900">Pengali Lebar (l awal = 2)</label>
+              <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">${state.l08.rectLMult}× (l = ${2 * state.l08.rectLMult})</span>
+            </div>
+            <input type="range" min="1" max="3" step="1" value="${state.l08.rectLMult}" class="w-full" oninput="onL08Slider('rectLMult', this.value)" />
+            <div class="flex justify-between text-xs font-bold text-slate-500"><span>1×</span><span>2×</span><span>3×</span></div>
+          </div>
+        `;
+      }
+    }
+
+    function onL08Slider(prop, val) {
+      playPop();
+      state.l08[prop] = parseInt(val, 10);
+      if (prop === 'sqMult' && state.l08.sqMult === 2 && !state.l08.tested2x) {
+        state.l08.tested2x = true;
+        playSuccess();
+        updateL08PredictionUI();
+        setGema('gema-l08', 'merayakan', 'Gema • Lihat Hasil Pembuktiannya!', 'Hitung kotak putus-putus di dalam Persegi Baru! Ada <strong>4 buah</strong> persegi awal di dalamnya. Jadi luasnya menjadi <strong>4× lipat</strong> (36 satuan²)!');
+      }
+      saveState();
+      renderL08Sliders();
+      drawL08();
+    }
+
+    function drawL08() {
+      const sh = state.l08.shape;
+      let initArea = 9, newArea = 9, maxArea = 81;
+      let svgContent = '';
+
+      if (sh === 'square') {
+        const m = state.l08.sqMult;
+        const s0 = 3, s1 = 3 * m;
+        initArea = 9; newArea = s1 * s1; maxArea = 81;
+        const cell = 22;
+        const x0 = 30, y0 = 175;
+        const x1 = 175, y1 = 240 - s1 * cell;
+
+        // Bangun Awal (3x3)
+        svgContent += `<text x="${x0 + (s0*cell)/2}" y="${y0 - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Bangun Awal (3×3)</text>`;
+        svgContent += `<rect x="${x0}" y="${y0}" width="${s0*cell}" height="${s0*cell}" fill="#0ea5e9" fill-opacity="0.35" stroke="#0284c7" stroke-width="2.5"/>`;
+        for (let i = 1; i < s0; i++) {
+          svgContent += `<line x1="${x0 + i*cell}" y1="${y0}" x2="${x0 + i*cell}" y2="${y0 + s0*cell}" stroke="#0284c7" stroke-opacity="0.35"/>`;
+          svgContent += `<line x1="${x0}" y1="${y0 + i*cell}" x2="${x0 + s0*cell}" y2="${y0 + i*cell}" stroke="#0284c7" stroke-opacity="0.35"/>`;
+        }
+        svgContent += `<text x="${x0 + (s0*cell)/2}" y="${y0 + s0*cell + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">Luas = 9</text>`;
+
+        // Bangun Baru (s1 x s1)
+        svgContent += `<text x="${x1 + (s1*cell)/2}" y="${y1 - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">Bangun Baru (${s1}×${s1})</text>`;
+        svgContent += `<rect x="${x1}" y="${y1}" width="${s1*cell}" height="${s1*cell}" fill="#10b981" fill-opacity="0.32" stroke="#047857" stroke-width="2.5"/>`;
+        for (let i = 1; i < s1; i++) {
+          svgContent += `<line x1="${x1 + i*cell}" y1="${y1}" x2="${x1 + i*cell}" y2="${y1 + s1*cell}" stroke="#047857" stroke-opacity="0.25"/>`;
+          svgContent += `<line x1="${x1}" y1="${y1 + i*cell}" x2="${x1 + s1*cell}" y2="${y1 + i*cell}" stroke="#047857" stroke-opacity="0.25"/>`;
+        }
+        // Garis putus-putus pembagi seukuran Bangun Awal (3x3)
+        for (let k = 1; k < m; k++) {
+          svgContent += `<line x1="${x1 + k*s0*cell}" y1="${y1}" x2="${x1 + k*s0*cell}" y2="${y1 + s1*cell}" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+          svgContent += `<line x1="${x1}" y1="${y1 + k*s0*cell}" x2="${x1 + s1*cell}" y2="${y1 + k*s0*cell}" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+        }
+        svgContent += `<text x="${x1 + (s1*cell)/2}" y="${y1 + s1*cell + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Luas = ${newArea} (${m*m}× salinan awal)</text>`;
+
+      } else if (sh === 'triangle') {
+        const m = state.l08.triMult;
+        const a0 = 4, t = 3, a1 = 4 * m;
+        initArea = 6; newArea = (a1 * t) / 2; maxArea = 18;
+        const cell = 24;
+        const x0 = 30, baseY = 200;
+        const x1 = 180;
+
+        // Segitiga Awal (alas 4, tinggi 3)
+        svgContent += `<text x="${x0 + (a0*cell)/2}" y="${baseY - t*cell - 12}" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Awal (a=4, t=3)</text>`;
+        svgContent += `<polygon points="${x0},${baseY} ${x0 + a0*cell},${baseY} ${x0 + (a0*cell)/2},${baseY - t*cell}" fill="#0ea5e9" fill-opacity="0.38" stroke="#0284c7" stroke-width="2.5"/>`;
+        svgContent += `<text x="${x0 + (a0*cell)/2}" y="${baseY + 20}" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">Luas = 6</text>`;
+
+        // Segitiga Baru (alas 4*m, tinggi tetap 3)
+        svgContent += `<text x="${x1 + (a1*cell)/2}" y="${baseY - t*cell - 12}" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">Baru (a=${a1}, t=3)</text>`;
+        svgContent += `<polygon points="${x1},${baseY} ${x1 + a1*cell},${baseY} ${x1 + (a1*cell)/2},${baseY - t*cell}" fill="#10b981" fill-opacity="0.35" stroke="#047857" stroke-width="2.5"/>`;
+        // Garis pembagi dari puncak ke titik pembagi alas
+        for (let k = 1; k < m; k++) {
+          svgContent += `<line x1="${x1 + (a1*cell)/2}" y1="${baseY - t*cell}" x2="${x1 + k*a0*cell}" y2="${baseY}" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+        }
+        svgContent += `<text x="${x1 + (a1*cell)/2}" y="${baseY + 20}" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Luas = ${newArea} (${m}× lipat)</text>`;
+
+      } else {
+        const mp = state.l08.rectPMult, ml = state.l08.rectLMult;
+        const p0 = 3, l0 = 2, p1 = 3 * mp, l1 = 2 * ml;
+        initArea = 6; newArea = p1 * l1; maxArea = 54;
+        const cell = 26;
+        const x0 = 30, y0 = 180;
+        const x1 = 175, y1 = 232 - l1 * cell;
+
+        // Persegi Panjang Awal (3x2)
+        svgContent += `<text x="${x0 + (p0*cell)/2}" y="${y0 - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Awal (3×2)</text>`;
+        svgContent += `<rect x="${x0}" y="${y0}" width="${p0*cell}" height="${l0*cell}" fill="#0ea5e9" fill-opacity="0.35" stroke="#0284c7" stroke-width="2.5"/>`;
+        svgContent += `<text x="${x0 + (p0*cell)/2}" y="${y0 + l0*cell + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">Luas = 6</text>`;
+
+        // Persegi Panjang Baru (p1 x l1)
+        svgContent += `<text x="${x1 + (p1*cell)/2}" y="${y1 - 10}" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">Baru (${p1}×${l1})</text>`;
+        svgContent += `<rect x="${x1}" y="${y1}" width="${p1*cell}" height="${l1*cell}" fill="#10b981" fill-opacity="0.32" stroke="#047857" stroke-width="2.5"/>`;
+        for (let i = 1; i < p1; i++) svgContent += `<line x1="${x1 + i*cell}" y1="${y1}" x2="${x1 + i*cell}" y2="${y1 + l1*cell}" stroke="#047857" stroke-opacity="0.25"/>`;
+        for (let j = 1; j < l1; j++) svgContent += `<line x1="${x1}" y1="${y1 + j*cell}" x2="${x1 + p1*cell}" y2="${y1 + j*cell}" stroke="#047857" stroke-opacity="0.25"/>`;
+        for (let kp = 1; kp < mp; kp++) svgContent += `<line x1="${x1 + kp*p0*cell}" y1="${y1}" x2="${x1 + kp*p0*cell}" y2="${y1 + l1*cell}" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+        for (let kl = 1; kl < ml; kl++) svgContent += `<line x1="${x1}" y1="${y1 + kl*l0*cell}" x2="${x1 + p1*cell}" y2="${y1 + kl*l0*cell}" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>`;
+        svgContent += `<text x="${x1 + (p1*cell)/2}" y="${y1 + l1*cell + 18}" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Luas = ${newArea} (${mp*ml}× salinan awal)</text>`;
+      }
+
+      document.getElementById('svg-l08').innerHTML = svgContent;
+
+      // Update Grafik Batang Real-Time & Rasio
+      const ratio = newArea / initArea;
+      document.getElementById('l08-ratio-badge').textContent = ratio === 1 ? 'Luas tetap 1× lipat' : `Luas menjadi ${ratio}× lipat!`;
+      document.getElementById('l08-bar-init-val').textContent = initArea;
+      document.getElementById('l08-bar-new-val').textContent = newArea;
+      document.getElementById('l08-bar-init').style.height = `${Math.max(12, (initArea / maxArea) * 100)}%`;
+      document.getElementById('l08-bar-new').style.height = `${Math.max(12, (newArea / maxArea) * 100)}%`;
+      document.getElementById('l08-formula-summary').textContent = `Luas Awal = ${initArea} • Luas Baru = ${newArea} (${ratio}× lipat)`;
+    }
+
+    function completeL08() {
+      const ref = document.getElementById('l08-reflection').value.trim();
+      const err = document.getElementById('l08-err');
+      if (!state.l08.tested2x) {
+        playError();
+        err.textContent = 'Uji dulu Tantangan Prediksi pada Tab Persegi (geser pengali sisi ke 2×) sebelum mengklaim lencana ya!';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (ref.length < 5 || !state.l08.reflectionMood) {
+        playError();
+        err.textContent = 'Lengkapi kalimat "Aha! Ternyata..." dan pilih emotikon perasaanmu dulu ya!';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      state.l08.reflectionText = ref;
+      state.l08.completed = true;
+      state.badges.l08 = true;
+      saveState();
+      playBadge();
+      launchConfetti();
+      renderNav();
+      showToast('🔬 Lencana Diraih: <strong>Ilmuwan Pola</strong>! Hebat sekali!', 'badge');
+    }
+
+    // =========================================================================
+    // 6. L-09: LAB DEKOMPOSISI BANGUN GABUNGAN
+    // =========================================================================
+    function renderL09() {
+      document.getElementById('l09-reflection').value = state.l09.reflectionText || '';
+      updateMoodUI('l09');
+      updateL09Tabs();
+      renderL09Step1();
+      renderL09Step2();
+      renderL09Step3();
+      drawL09();
+
+      const plan = state.l09.activePlan === 1 ? state.l09.d1 : state.l09.d2;
+      if (plan.solved) {
+        setGema('gema-l09', 'merayakan', 'Gema • Arsitek Hebat!', 'Denah ini sudah berhasil kamu pecahkan! Coba juga strategi alat potong lainnya atau pindah ke denah berikutnya!');
+      } else if (!plan.hiddenSolved) {
+        setGema('gema-l09', 'berpikir', 'Gema • Langkah 1:', 'Sebelum memotong denah, ayo cari dulu panjang sisi tersembunyi yang bertanda <strong>?</strong> dengan melihat sisi seberangnya!');
+      } else {
+        setGema('gema-l09', 'ramah', 'Gema • Langkah 2 & 3:', 'Bagus! Sisi tersembunyi sudah ketemu. Sekarang pilih strategi alat potong/bingkai, lalu hitung luas tiap bagiannya!');
+      }
+    }
+
+    function switchL09Plan(num) {
+      playPop();
+      state.l09.activePlan = num;
+      saveState();
+      renderL09();
+    }
+
+    function updateL09Tabs() {
+      const p1 = state.l09.activePlan === 1;
+      document.getElementById('tab-l09-d1').className = `p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${p1 ? 'bg-emerald-50 border-emerald-500' : 'bg-white border-slate-200 hover:border-emerald-300'}`;
+      document.getElementById('tab-l09-d2').className = `p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${!p1 ? 'bg-sky-50 border-sky-500' : 'bg-white border-slate-200 hover:border-sky-300'}`;
+
+      const s1 = document.getElementById('l09-status-d1');
+      s1.textContent = state.l09.d1.solved ? '✓ Selesai' : 'Belum';
+      s1.className = `px-2.5 py-1 rounded-full text-xs font-extrabold ${state.l09.d1.solved ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}`;
+
+      const s2 = document.getElementById('l09-status-d2');
+      s2.textContent = state.l09.d2.solved ? '✓ Selesai' : 'Belum';
+      s2.className = `px-2.5 py-1 rounded-full text-xs font-extrabold ${state.l09.d2.solved ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}`;
+
+      document.getElementById('l09-plan-title').textContent = p1 ? 'Denah 1: Taman Bentuk L' : 'Denah 2: Taman Gazebo (Rumah)';
+    }
+
+    function renderL09Step1() {
+      const form = document.getElementById('l09-hidden-form');
+      const badge = document.getElementById('l09-s1-badge');
+      const fb = document.getElementById('l09-s1-fb');
+      fb.classList.add('hidden');
+
+      if (state.l09.activePlan === 1) {
+        const done = state.l09.d1.hiddenSolved;
+        badge.textContent = done ? '✓ Terbuka' : 'Belum';
+        badge.className = `text-xs font-extrabold ${done ? 'text-emerald-600' : 'text-amber-600'}`;
+        form.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Sisi mendatar tengah (?₁)</label>
+              <div class="flex items-center gap-1.5">
+                <input id="l09-d1-h1" type="number" value="${done ? 6 : ''}" ${done ? 'disabled' : ''} placeholder="?" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 font-bold text-sm outline-none focus:border-amber-500"/>
+                <span class="text-xs font-bold text-slate-500">m</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Sisi tegak tengah (?₂)</label>
+              <div class="flex items-center gap-1.5">
+                <input id="l09-d1-h2" type="number" value="${done ? 5 : ''}" ${done ? 'disabled' : ''} placeholder="?" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 font-bold text-sm outline-none focus:border-amber-500"/>
+                <span class="text-xs font-bold text-slate-500">m</span>
+              </div>
+            </div>
+          </div>
+          ${!done ? `<button onclick="checkL09Hidden()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-display font-extrabold text-sm shadow-sm transition">✓ Cek Sisi Tersembunyi</button>` : ''}
+        `;
+      } else {
+        const done = state.l09.d2.hiddenSolved;
+        badge.textContent = done ? '✓ Terbuka' : 'Belum';
+        badge.className = `text-xs font-extrabold ${done ? 'text-emerald-600' : 'text-amber-600'}`;
+        form.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tinggi atap segitiga (?)</label>
+            <div class="flex items-center gap-2">
+              <input id="l09-d2-h1" type="number" value="${done ? 3 : ''}" ${done ? 'disabled' : ''} placeholder="?" class="w-32 rounded-xl border-2 border-slate-200 px-3 py-2 font-bold text-sm outline-none focus:border-amber-500"/>
+              <span class="text-xs font-bold text-slate-500">m (Tinggi total 7 m, tinggi dinding 4 m)</span>
+            </div>
+          </div>
+          ${!done ? `<button onclick="checkL09Hidden()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-display font-extrabold text-sm shadow-sm transition">✓ Cek Sisi Tersembunyi</button>` : ''}
+        `;
+      }
+    }
+
+    function checkL09Hidden() {
+      const fb = document.getElementById('l09-s1-fb');
+      if (state.l09.activePlan === 1) {
+        const h1 = parseFloat(document.getElementById('l09-d1-h1').value);
+        const h2 = parseFloat(document.getElementById('l09-d1-h2').value);
+        if (h1 === 6 && h2 === 5) {
+          playSuccess();
+          state.l09.d1.hiddenSolved = true;
+          if (state.l09.d1.tool === 'none') state.l09.d1.tool = 'horiz';
+          saveState();
+          renderL09();
+          showToast('✅ Sisi tersembunyi ketemu: 6 m dan 5 m!', 'success');
+        } else {
+          playError();
+          fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+          fb.innerHTML = '💡 <strong>Petunjuk Gema:</strong> Lihat sisi seberangnya! Sisi mendatar tengah = <strong>10 m − 4 m</strong>, dan sisi tegak tengah = <strong>8 m − 3 m</strong>.';
+          fb.classList.remove('hidden');
+          setGema('gema-l09', 'berpikir', 'Gema memberi petunjuk:', 'Coba kurangkan sisi terpanjang dengan sisi sejajarnya: 10 − 4 untuk mendatar, dan 8 − 3 untuk tegak!');
+        }
+      } else {
+        const h1 = parseFloat(document.getElementById('l09-d2-h1').value);
+        if (h1 === 3) {
+          playSuccess();
+          state.l09.d2.hiddenSolved = true;
+          if (state.l09.d2.tool === 'none') state.l09.d2.tool = 'horiz';
+          saveState();
+          renderL09();
+          showToast('✅ Tinggi atap segitiga ketemu: 3 m!', 'success');
+        } else {
+          playError();
+          fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 border border-amber-200 text-amber-900';
+          fb.innerHTML = '💡 <strong>Petunjuk Gema:</strong> Tinggi total sampai puncak adalah 7 m, sedangkan tinggi dinding 4 m. Jadi tinggi atap = <strong>7 m − 4 m</strong>.';
+          fb.classList.remove('hidden');
+        }
+      }
+    }
+
+    function selectL09Tool(tool) {
+      playPop();
+      if (state.l09.activePlan === 1) state.l09.d1.tool = tool;
+      else state.l09.d2.tool = tool;
+      saveState();
+      renderL09Step2();
+      renderL09Step3();
+      drawL09();
+    }
+
+    function renderL09Step2() {
+      const container = document.getElementById('l09-tools-container');
+      const badge = document.getElementById('l09-tool-badge');
+      if (state.l09.activePlan === 1) {
+        const cur = state.l09.d1.tool;
+        const tools = [
+          { id: 'horiz', label: '✂️ Potong Horizontal', sub: 'Atas (4×5) + Bawah (10×3)' },
+          { id: 'vert', label: '✂️ Potong Vertikal', sub: 'Kiri (4×8) + Kanan (6×3)' },
+          { id: 'box', label: '📦 Bingkai Kurang', sub: 'Besar (10×8) − Kosong (6×5)' }
+        ];
+        container.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+        container.innerHTML = tools.map(t => `
+          <button onclick="selectL09Tool('${t.id}')" class="p-2.5 rounded-xl border-2 text-left transition ${cur === t.id ? 'bg-indigo-50 border-indigo-500 text-indigo-900' : 'bg-slate-50 border-slate-200 hover:border-indigo-300 text-slate-700'}">
+            <div class="font-display font-extrabold text-xs">${t.label}</div>
+            <div class="text-[11px] opacity-80">${t.sub}</div>
+          </button>
+        `).join('');
+        badge.textContent = cur === 'horiz' ? 'Potong Horizontal' : cur === 'vert' ? 'Potong Vertikal' : cur === 'box' ? 'Bingkai Kurang' : 'Denah Utuh';
+      } else {
+        const cur = state.l09.d2.tool;
+        const tools = [
+          { id: 'horiz', label: '✂️ Potong Horizontal', sub: 'Persegi Panjang (8×4) + Segitiga' },
+          { id: 'box', label: '📦 Bingkai Kurang', sub: 'Bingkai (8×7) − 2 Pojok Kosong' }
+        ];
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+        container.innerHTML = tools.map(t => `
+          <button onclick="selectL09Tool('${t.id}')" class="p-2.5 rounded-xl border-2 text-left transition ${cur === t.id ? 'bg-indigo-50 border-indigo-500 text-indigo-900' : 'bg-slate-50 border-slate-200 hover:border-indigo-300 text-slate-700'}">
+            <div class="font-display font-extrabold text-xs">${t.label}</div>
+            <div class="text-[11px] opacity-80">${t.sub}</div>
+          </button>
+        `).join('');
+        badge.textContent = cur === 'horiz' ? 'Potong Horizontal' : cur === 'box' ? 'Bingkai Kurang' : 'Denah Utuh';
+      }
+    }
+
+    function renderL09Step3() {
+      const form = document.getElementById('l09-calc-form');
+      const fb = document.getElementById('l09-s3-fb');
+      fb.classList.add('hidden');
+      const p1 = state.l09.activePlan === 1;
+      const plan = p1 ? state.l09.d1 : state.l09.d2;
+
+      if (!plan.hiddenSolved || plan.tool === 'none') {
+        form.innerHTML = `<p class="text-xs text-slate-400 italic">Selesaikan Langkah 1 dan pilih alat di Langkah 2 untuk mengaktifkan kalkulator parsial.</p>`;
+        return;
+      }
+
+      const isBox = plan.tool === 'box';
+      let lbl1 = '', lbl2 = '', op = isBox ? '−' : '+';
+      if (p1) {
+        if (plan.tool === 'horiz') { lbl1 = 'Bagian A (Biru: 4×5)'; lbl2 = 'Bagian B (Hijau: 10×3)'; }
+        else if (plan.tool === 'vert') { lbl1 = 'Bagian A (Ungu: 4×8)'; lbl2 = 'Bagian B (Oranye: 6×3)'; }
+        else { lbl1 = 'Bingkai Besar (10×8)'; lbl2 = 'Bagian Kosong Merah (6×5)'; }
+      } else {
+        if (plan.tool === 'horiz') { lbl1 = 'Dinding (Biru: 8×4)'; lbl2 = 'Atap Segitiga (½×8×3)'; }
+        else { lbl1 = 'Bingkai Besar (8×7)'; lbl2 = '2 Segitiga Pojok Merah'; }
+      }
+
+      form.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">${lbl1}</label>
+            <input id="l09-c1" type="number" placeholder="m²" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 font-bold text-sm outline-none focus:border-emerald-500"/>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">${op} ${lbl2}</label>
+            <input id="l09-c2" type="number" placeholder="m²" class="w-full rounded-xl border-2 border-slate-200 px-3 py-2 font-bold text-sm outline-none focus:border-emerald-500"/>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-700 mb-1">= Total Luas (m²)</label>
+            <input id="l09-ctot" type="number" placeholder="Total" class="w-full rounded-xl border-2 border-emerald-300 bg-emerald-50/50 px-3 py-2 font-black text-sm outline-none focus:border-emerald-600"/>
+          </div>
+        </div>
+        <button onclick="checkL09Calc()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-sm shadow transition">
+          ✓ Cek Hitungan Luas Total
+        </button>
+      `;
+    }
+
+    function checkL09Calc() {
+      const c1 = parseFloat(document.getElementById('l09-c1').value);
+      const c2 = parseFloat(document.getElementById('l09-c2').value);
+      const ctot = parseFloat(document.getElementById('l09-ctot').value);
+      const fb = document.getElementById('l09-s3-fb');
+
+      const p1 = state.l09.activePlan === 1;
+      const plan = p1 ? state.l09.d1 : state.l09.d2;
+      let exp1 = 0, exp2 = 0, expTot = p1 ? 50 : 44;
+
+      if (p1) {
+        if (plan.tool === 'horiz') { exp1 = 20; exp2 = 30; }
+        else if (plan.tool === 'vert') { exp1 = 32; exp2 = 18; }
+        else { exp1 = 80; exp2 = 30; }
+      } else {
+        if (plan.tool === 'horiz') { exp1 = 32; exp2 = 12; }
+        else { exp1 = 56; exp2 = 12; }
+      }
+
+      if (c1 === exp1 && c2 === exp2 && ctot === expTot) {
+        playSuccess();
+        plan.solved = true;
+        saveState();
+        updateL09Tabs();
+        fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        fb.innerHTML = `🎉 <strong>Tepat sekali!</strong> Baik strategi potong maupun bingkai kurang sama-sama menghasilkan total luas <strong>${expTot} m²</strong>!`;
+        fb.classList.remove('hidden');
+        setGema('gema-l09', 'merayakan', 'Gema • Luar Biasa!', `Hitunganmu tepat (${expTot} m²)! Kamu bisa coba strategi alat lain untuk melihat hasilnya tetap sama, atau lanjut ke Kartu Refleksi!`);
+      } else {
+        playError();
+        fb.className = 'p-3 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+        fb.innerHTML = `🤔 Belum tepat. Cek kembali perkalian tiap bagiannya (dan ingat operasi ${plan.tool === 'box' ? 'pengurangan (−)' : 'penjumlahan (+)'})!`;
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function drawL09() {
+      const svg = document.getElementById('svg-l09');
+      if (state.l09.activePlan === 1) {
+        // Denah 1: Bentuk L (skala 1m = 28px), origin (60, 40)
+        // Kiri: x=60, y=40..264 (8m); Bawah: x=60..340 (10m); Kanan: y=180..264 (3m); Atas: x=60..172 (4m)
+        const s = 28, ox = 60, oy = 40;
+        const x = v => ox + v * s;
+        const y = v => oy + v * s;
+        const tool = state.l09.d1.tool;
+        const hs = state.l09.d1.hiddenSolved;
+
+        let fills = `<polygon points="${x(0)},${y(0)} ${x(4)},${y(0)} ${x(4)},${y(5)} ${x(10)},${y(5)} ${x(10)},${y(8)} ${x(0)},${y(8)}" fill="#10b981" fill-opacity="0.28" stroke="#047857" stroke-width="3"/>`;
+
+        if (tool === 'horiz') {
+          fills = `
+            <rect x="${x(0)}" y="${y(0)}" width="${4*s}" height="${5*s}" fill="#0ea5e9" fill-opacity="0.4" stroke="#0369a1" stroke-width="2.5"/>
+            <rect x="${x(0)}" y="${y(5)}" width="${10*s}" height="${3*s}" fill="#10b981" fill-opacity="0.4" stroke="#047857" stroke-width="2.5"/>
+            <line x1="${x(0)}" y1="${y(5)}" x2="${x(4)}" y2="${y(5)}" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+            <text x="${x(2)}" y="${y(2.7)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">A (4×5)</text>
+            <text x="${x(5)}" y="${y(6.7)}" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">B (10×3)</text>
+          `;
+        } else if (tool === 'vert') {
+          fills = `
+            <rect x="${x(0)}" y="${y(0)}" width="${4*s}" height="${8*s}" fill="#8b5cf6" fill-opacity="0.35" stroke="#6d28d9" stroke-width="2.5"/>
+            <rect x="${x(4)}" y="${y(5)}" width="${6*s}" height="${3*s}" fill="#f97316" fill-opacity="0.4" stroke="#c2410c" stroke-width="2.5"/>
+            <line x1="${x(4)}" y1="${y(5)}" x2="${x(4)}" y2="${y(8)}" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+            <text x="${x(2)}" y="${y(4.2)}" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">A (4×8)</text>
+            <text x="${x(7)}" y="${y(6.7)}" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">B (6×3)</text>
+          `;
+        } else if (tool === 'box') {
+          fills = `
+            <rect x="${x(0)}" y="${y(0)}" width="${10*s}" height="${8*s}" fill="#10b981" fill-opacity="0.22" stroke="#047857" stroke-width="2.5"/>
+            <rect x="${x(4)}" y="${y(0)}" width="${6*s}" height="${5*s}" fill="#f43f5e" fill-opacity="0.2" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <line x1="${x(4)}" y1="${y(0)}" x2="${x(10)}" y2="${y(5)}" stroke="#e11d48" stroke-opacity="0.4" stroke-width="2"/>
+            <line x1="${x(10)}" y1="${y(0)}" x2="${x(4)}" y2="${y(5)}" stroke="#e11d48" stroke-opacity="0.4" stroke-width="2"/>
+            <text x="${x(7)}" y="${y(2.7)}" text-anchor="middle" font-size="13" font-weight="800" fill="#be123c">Kosong (6×5)</text>
+          `;
+        }
+
+        svg.innerHTML = `
+          ${fills}
+          <!-- Label Sisi Diketahui -->
+          <text x="${x(2)}" y="${y(0)-10}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">4 m</text>
+          <text x="${x(0)-12}" y="${y(4)+4}" text-anchor="end" font-size="13" font-weight="800" fill="#1e293b">8 m</text>
+          <text x="${x(5)}" y="${y(8)+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">10 m</text>
+          <text x="${x(10)+10}" y="${y(6.5)+4}" text-anchor="start" font-size="13" font-weight="800" fill="#1e293b">3 m</text>
+          <!-- Label Sisi Tersembunyi -->
+          <text x="${x(7)}" y="${y(5)-8}" text-anchor="middle" font-size="14" font-weight="900" fill="${hs ? '#16a34a' : '#dc2626'}">${hs ? '6 m' : '?₁'}</text>
+          <text x="${x(4)+10}" y="${y(2.5)+4}" text-anchor="start" font-size="14" font-weight="900" fill="${hs ? '#16a34a' : '#dc2626'}">${hs ? '5 m' : '?₂'}</text>
+        `;
+      } else {
+        // Denah 2: Taman Gazebo (Rumah): Lebar 8m, dinding 4m, atap 3m (total 7m)
+        const s = 32, ox = 80, oy = 45;
+        const x = v => ox + v * s;
+        const y = v => oy + v * s;
+        const tool = state.l09.d2.tool;
+        const hs = state.l09.d2.hiddenSolved;
+
+        let fills = `<polygon points="${x(0)},${y(7)} ${x(8)},${y(7)} ${x(8)},${y(3)} ${x(4)},${y(0)} ${x(0)},${y(3)}" fill="#0ea5e9" fill-opacity="0.28" stroke="#0369a1" stroke-width="3"/>`;
+        if (tool === 'horiz') {
+          fills = `
+            <rect x="${x(0)}" y="${y(3)}" width="${8*s}" height="${4*s}" fill="#0ea5e9" fill-opacity="0.38" stroke="#0369a1" stroke-width="2.5"/>
+            <polygon points="${x(0)},${y(3)} ${x(8)},${y(3)} ${x(4)},${y(0)}" fill="#10b981" fill-opacity="0.4" stroke="#047857" stroke-width="2.5"/>
+            <line x1="${x(0)}" y1="${y(3)}" x2="${x(8)}" y2="${y(3)}" stroke="#dc2626" stroke-width="3" stroke-dasharray="6,4"/>
+            <text x="${x(4)}" y="${y(5.2)}" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Dinding (8×4)</text>
+            <text x="${x(4)}" y="${y(2.2)}" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Atap Segitiga</text>
+          `;
+        } else if (tool === 'box') {
+          fills = `
+            <rect x="${x(0)}" y="${y(0)}" width="${8*s}" height="${7*s}" fill="#0ea5e9" fill-opacity="0.22" stroke="#0369a1" stroke-width="2.5"/>
+            <polygon points="${x(0)},${y(0)} ${x(4)},${y(0)} ${x(0)},${y(3)}" fill="#f43f5e" fill-opacity="0.28" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+            <polygon points="${x(8)},${y(0)} ${x(4)},${y(0)} ${x(8)},${y(3)}" fill="#f43f5e" fill-opacity="0.28" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="${x(1.3)}" y="${y(1.1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">6 m²</text>
+            <text x="${x(6.7)}" y="${y(1.1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">6 m²</text>
+          `;
+        }
+
+        svg.innerHTML = `
+          ${fills}
+          <!-- Garis tinggi atap -->
+          <line x1="${x(4)}" y1="${y(0)}" x2="${x(4)}" y2="${y(3)}" stroke="${hs ? '#16a34a' : '#dc2626'}" stroke-width="2.5" stroke-dasharray="5,3"/>
+          <text x="${x(4)+8}" y="${y(1.6)}" font-size="14" font-weight="900" fill="${hs ? '#16a34a' : '#dc2626'}">${hs ? '3 m' : '?'}</text>
+          <!-- Label Sisi Diketahui -->
+          <text x="${x(4)}" y="${y(7)+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">8 m</text>
+          <text x="${x(0)-10}" y="${y(5)+4}" text-anchor="end" font-size="13" font-weight="800" fill="#1e293b">4 m</text>
+          <!-- Garis tinggi total di kanan -->
+          <line x1="${x(8)+22}" y1="${y(0)}" x2="${x(8)+22}" y2="${y(7)}" stroke="#64748b" stroke-width="2"/>
+          <text x="${x(8)+30}" y="${y(3.6)}" font-size="13" font-weight="800" fill="#475569">7 m</text>
+        `;
+      }
+    }
+
+    function completeL09() {
+      const ref = document.getElementById('l09-reflection').value.trim();
+      const err = document.getElementById('l09-err');
+      if (!state.l09.d1.solved && !state.l09.d2.solved) {
+        playError();
+        err.textContent = 'Selesaikan minimal 1 denah taman sampai Langkah 3 (Total Luas) dulu ya!';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (ref.length < 5 || !state.l09.reflectionMood) {
+        playError();
+        err.textContent = 'Lengkapi kalimat "Aha! Ternyata..." dan pilih emotikon perasaanmu dulu ya!';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      state.l09.reflectionText = ref;
+      state.l09.completed = true;
+      state.badges.l09 = true;
+      saveState();
+      playBadge();
+      launchConfetti();
+      renderNav();
+      showToast('🏗️ Lencana Diraih: <strong>Arsitek Andal</strong>! Keren sekali!', 'badge');
+    }
+
+    // =========================================================================
+    // 7. L-10: MODE "DETEKTIF KESALAHAN"
+    // =========================================================================
+    const CASES_DATA = {
+      1: {
+        subtitle: 'Bukti Gambar — Kasus 1: Taman Jajar Genjang (alas = 8 m, tinggi = 5 m, sisi miring = 6 m)',
+        correctArea: 40,
+        cards: [
+          {
+            name: 'Raka', avatar: '👦', isWrongCard: true,
+            rows: [
+              { text: '1. Diketahui: alas = 8 m, tinggi = 5 m, sisi miring = 6 m', wrong: false },
+              { text: '2. Rumus Luas = alas × sisi miring', wrong: true },
+              { text: '3. Luas = 8 × 6 = 48 m²', wrong: true }
+            ]
+          },
+          {
+            name: 'Sinta', avatar: '👧', isWrongCard: false,
+            rows: [
+              { text: '1. Diketahui: alas = 8 m, tinggi = 5 m, sisi miring = 6 m', wrong: false },
+              { text: '2. Rumus Luas = alas × tinggi', wrong: false },
+              { text: '3. Luas = 8 × 5 = 40 m²', wrong: false }
+            ]
+          }
+        ],
+        reasons: [
+          { id: 'A', text: 'A. Raka keliru memakai sisi miring (6 m), padahal luas jajar genjang harus menggunakan tinggi yang tegak lurus alas (5 m).' },
+          { id: 'B', text: 'B. Raka seharusnya menjumlahkan alas dan tinggi (8 + 5) bukan mengalikannya.' },
+          { id: 'C', text: 'C. Sisi miring jajar genjang seharusnya dibagi 2 terlebih dahulu.' }
+        ],
+        correctReason: 'A'
+      },
+      2: {
+        subtitle: 'Bukti Gambar — Kasus 2: Taman Persegi (sisi 6 m) + Segitiga Siku-siku (alas 4 m, tinggi 6 m)',
+        correctArea: 48,
+        cards: [
+          {
+            name: 'Budi', avatar: '👦', isWrongCard: false,
+            rows: [
+              { text: '1. Luas Persegi = 6 × 6 = 36 m²', wrong: false },
+              { text: '2. Luas Segitiga = ½ × 4 × 6 = 12 m²', wrong: false },
+              { text: '3. Total Luas = 36 + 12 = 48 m²', wrong: false }
+            ]
+          },
+          {
+            name: 'Dina', avatar: '👧', isWrongCard: true,
+            rows: [
+              { text: '1. Luas Persegi = 6 × 6 = 36 m²', wrong: false },
+              { text: '2. Luas Segitiga = alas × tinggi = 4 × 6 = 24 m²', wrong: true },
+              { text: '3. Total Luas = 36 + 24 = 60 m²', wrong: false }
+            ]
+          }
+        ],
+        reasons: [
+          { id: 'A', text: 'A. Dina lupa mengalikan dengan ½ pada rumus luas segitiga (seharusnya ½ × 4 × 6 = 12 m²).' },
+          { id: 'B', text: 'B. Dina salah menghitung luas persegi karena 6 × 6 seharusnya 12 m².' },
+          { id: 'C', text: 'C. Dina seharusnya mengurangi luas persegi dengan luas segitiga.' }
+        ],
+        correctReason: 'A'
+      }
+    };
+
+    function renderL10() {
+      document.getElementById('l10-reflection').value = state.l10.reflectionText || '';
+      updateMoodUI('l10');
+      updateL10Tabs();
+      drawL10SVG();
+      renderL10Cards();
+      renderL10FixPanel();
+
+      const cKey = state.l10.activeCase === 1 ? 'c1' : 'c2';
+      const cState = state.l10[cKey];
+      if (cState.solved) {
+        setGema('gema-l10', 'merayakan', 'Gema • Kasus Terpecahkan!', 'Kerja detektif yang sangat teliti! Cek juga kasus satunya lagi ya!');
+      } else if (cState.errorFound) {
+        setGema('gema-l10', 'merayakan', 'Gema • Kesalahan Ditemukan!', 'Aha! Kamu berhasil menangkap baris yang keliru! Sekarang lengkapi panel <strong>Perbaikan &amp; Justifikasi</strong> di bawah.');
+      } else {
+        setGema('gema-l10', 'berpikir', 'Gema • Misi Detektif:', 'Periksa langkah kerja kedua tokoh di bawah ini. <strong>Klik langsung pada baris langkah kerja yang salah</strong>!');
+      }
+    }
+
+    function switchL10Case(num) {
+      playPop();
+      state.l10.activeCase = num;
+      saveState();
+      renderL10();
+    }
+
+    function updateL10Tabs() {
+      const c1 = state.l10.activeCase === 1;
+      document.getElementById('tab-l10-c1').className = `p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${c1 ? 'bg-rose-50 border-rose-400' : 'bg-white border-slate-200 hover:border-rose-300'}`;
+      document.getElementById('tab-l10-c2').className = `p-4 rounded-2xl border-2 text-left transition flex items-center justify-between ${!c1 ? 'bg-rose-50 border-rose-400' : 'bg-white border-slate-200 hover:border-rose-300'}`;
+
+      const s1 = document.getElementById('l10-status-c1');
+      s1.textContent = state.l10.c1.solved ? '✓ Terpecahkan' : 'Belum';
+      s1.className = `px-2.5 py-1 rounded-full text-xs font-extrabold ${state.l10.c1.solved ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}`;
+
+      const s2 = document.getElementById('l10-status-c2');
+      s2.textContent = state.l10.c2.solved ? '✓ Terpecahkan' : 'Belum';
+      s2.className = `px-2.5 py-1 rounded-full text-xs font-extrabold ${state.l10.c2.solved ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}`;
+
+      document.getElementById('l10-case-subtitle').textContent = CASES_DATA[state.l10.activeCase].subtitle;
+    }
+
+    function drawL10SVG() {
+      const svg = document.getElementById('svg-l10');
+      if (state.l10.activeCase === 1) {
+        svg.innerHTML = `
+          <polygon points="60,165 260,165 320,40 120,40" fill="#10b981" fill-opacity="0.3" stroke="#047857" stroke-width="2.5"/>
+          <line x1="60" y1="165" x2="120" y2="40" stroke="#2563eb" stroke-width="3.5"/>
+          <line x1="120" y1="40" x2="120" y2="165" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <rect x="120" y="153" width="12" height="12" fill="none" stroke="#dc2626" stroke-width="2"/>
+          <text x="160" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">alas = 8 m</text>
+          <text x="128" y="108" font-size="13" font-weight="800" fill="#dc2626">tinggi = 5 m</text>
+          <text x="72" y="96" text-anchor="end" font-size="13" font-weight="800" fill="#2563eb">sisi miring = 6 m</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <rect x="75" y="40" width="120" height="120" fill="#0ea5e9" fill-opacity="0.32" stroke="#0369a1" stroke-width="2.5"/>
+          <polygon points="195,160 275,160 195,40" fill="#f59e0b" fill-opacity="0.38" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="195" y="148" width="12" height="12" fill="none" stroke="#b45309" stroke-width="2"/>
+          <text x="135" y="105" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">Persegi</text>
+          <text x="225" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">Segitiga</text>
+          <text x="64" y="105" text-anchor="end" font-size="13" font-weight="800" fill="#0369a1">6 m</text>
+          <text x="135" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">6 m</text>
+          <text x="235" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">4 m</text>
+        `;
+      }
+    }
+
+    function renderL10Cards() {
+      const data = CASES_DATA[state.l10.activeCase];
+      const cState = state.l10[state.l10.activeCase === 1 ? 'c1' : 'c2'];
+
+      document.getElementById('l10-cards-container').innerHTML = data.cards.map(card => `
+        <div class="relative bg-white rounded-3xl shadow-md border-2 ${cState.errorFound && card.isWrongCard ? 'border-rose-400 bg-rose-50/30' : 'border-slate-200'} p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-3xl">${card.avatar}</span>
+              <div>
+                <div class="font-display font-extrabold text-base text-slate-800">Jawaban ${card.name}</div>
+                <div class="text-[11px] font-semibold text-slate-400">Klik baris jika menurutmu keliru</div>
+              </div>
+            </div>
+            ${cState.errorFound && card.isWrongCard ? `
+              <span class="animate-stamp px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-black tracking-wide shadow">
+                🔍 KESALAHAN DITEMUKAN!
+              </span>
+            ` : ''}
+          </div>
+          <div class="space-y-2">
+            ${card.rows.map((r, idx) => `
+              <button type="button" onclick="clickL10Row(${r.wrong})" class="w-full text-left p-3 rounded-xl border-2 text-xs sm:text-sm font-semibold transition flex items-center justify-between gap-2 ${
+                cState.errorFound && r.wrong
+                  ? 'bg-rose-100 border-rose-500 text-rose-900'
+                  : 'bg-slate-50 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-700'
+              }">
+                <span>${r.text}</span>
+                ${cState.errorFound && r.wrong ? '<span class="text-base shrink-0">❌</span>' : '<span class="text-xs opacity-40 shrink-0">🔍</span>'}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clickL10Row(isWrong) {
+      const cState = state.l10[state.l10.activeCase === 1 ? 'c1' : 'c2'];
+      if (isWrong) {
+        playSuccess();
+        cState.errorFound = true;
+        saveState();
+        renderL10();
+        showToast('🔍 Tepat! Kamu menemukan baris langkah kerja yang keliru!', 'success');
+      } else {
+        playError();
+        setGema('gema-l10', 'berpikir', 'Gema • Cek Lagi Ya!', 'Baris yang baru kamu klik itu sudah benar lho! Coba periksa rumus dan angka yang dipakai pada kartu sebelahnya.');
+        showToast('Baris ini sudah benar. Cari baris yang keliru ya!', 'warn');
+      }
+    }
+
+    function renderL10FixPanel() {
+      const panel = document.getElementById('l10-fix-panel');
+      const data = CASES_DATA[state.l10.activeCase];
+      const cState = state.l10[state.l10.activeCase === 1 ? 'c1' : 'c2'];
+
+      if (!cState.errorFound) {
+        panel.classList.add('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      document.getElementById('l10-fix-input').value = cState.solved ? data.correctArea : '';
+      document.getElementById('l10-fix-fb').classList.add('hidden');
+
+      document.getElementById('l10-reasons-list').innerHTML = data.reasons.map(r => `
+        <button type="button" onclick="selectL10Reason('${r.id}')" class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition ${
+          cState.reasonSelected === r.id ? 'bg-indigo-100 border-indigo-500 text-indigo-900' : 'bg-white border-slate-200 hover:border-indigo-300 text-slate-700'
+        }">${r.text}</button>
+      `).join('');
+    }
+
+    function selectL10Reason(id) {
+      playPop();
+      const cState = state.l10[state.l10.activeCase === 1 ? 'c1' : 'c2'];
+      cState.reasonSelected = id;
+      saveState();
+      renderL10FixPanel();
+    }
+
+    function submitL10Fix() {
+      const data = CASES_DATA[state.l10.activeCase];
+      const cState = state.l10[state.l10.activeCase === 1 ? 'c1' : 'c2'];
+      const val = parseFloat(document.getElementById('l10-fix-input').value);
+      const fb = document.getElementById('l10-fix-fb');
+
+      if (val === data.correctArea && cState.reasonSelected === data.correctReason) {
+        playSuccess();
+        cState.solved = true;
+        saveState();
+        updateL10Tabs();
+        fb.className = 'p-3 rounded-xl text-sm font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800';
+        fb.innerHTML = `🎉 <strong>Laporan Detektif Terverifikasi!</strong> Luas yang benar memang <strong>${data.correctArea} m²</strong> dan alasanmu sangat tepat!`;
+        fb.classList.remove('hidden');
+        setGema('gema-l10', 'merayakan', 'Gema • Detektif Hebat!', 'Kasus ini tuntas! Pastikan kedua kasus (Kasus 1 & Kasus 2) terpecahkan untuk mengklaim Lencana Detektif Geometri.');
+      } else {
+        playError();
+        fb.className = 'p-3 rounded-xl text-sm font-semibold bg-rose-50 border border-rose-200 text-rose-800';
+        fb.innerHTML = '🤔 Periksa kembali hasil luas total atau pilihan alasanmu ya!';
+        fb.classList.remove('hidden');
+      }
+    }
+
+    function completeL10() {
+      const ref = document.getElementById('l10-reflection').value.trim();
+      const err = document.getElementById('l10-err');
+      if (!state.l10.c1.solved || !state.l10.c2.solved) {
+        playError();
+        err.textContent = 'Pecahkan dulu kedua kasus detektif (Kasus 1 DAN Kasus 2) sampai terverifikasi ya!';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (ref.length < 5 || !state.l10.reflectionMood) {
+        playError();
+        err.textContent = 'Lengkapi kalimat "Aha! Ternyata..." dan pilih emotikon perasaanmu dulu ya!';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      state.l10.reflectionText = ref;
+      state.l10.completed = true;
+      state.badges.l10 = true;
+      saveState();
+      playBadge();
+      launchConfetti();
+      renderNav();
+      showToast('🕵️ Lencana Diraih: <strong>Detektif Geometri</strong>! Hebat!', 'badge');
+      setTimeout(() => openSummaryModal(), 700);
+    }
+
+    // =========================================================================
+    // 8. MODAL RANGKUMAN MISI & RESET
+    // =========================================================================
+    function openSummaryModal() {
+      const badges = [
+        { k: 'l08', icon: '🔬', name: 'Ilmuwan Pola', pos: 'L-08 Apa Jadinya Jika...' },
+        { k: 'l09', icon: '🏗️', name: 'Arsitek Andal', pos: 'L-09 Lab Bangun Gabungan' },
+        { k: 'l10', icon: '🕵️', name: 'Detektif Geometri', pos: 'L-10 Detektif Kesalahan' }
+      ];
+      document.getElementById('summary-content').innerHTML = `
+        <div>
+          <div class="font-display font-extrabold text-slate-800 mb-3">🏅 Koleksi Lencana Penemu (L-08 s.d. L-10)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${badges.map(b => `
+              <div class="p-3.5 rounded-2xl border-2 text-center ${state.badges[b.k] ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-dashed border-slate-200 opacity-60 grayscale'}">
+                <div class="text-3xl mb-1">${b.icon}</div>
+                <div class="font-display font-extrabold text-sm text-slate-800">${b.name}</div>
+                <div class="text-[11px] text-slate-500">${b.pos}</div>
+                <span class="inline-block mt-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${state.badges[b.k] ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-500'}">
+                  ${state.badges[b.k] ? '✓ Diraih' : '🔒 Belum Diraih'}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="font-display font-extrabold text-slate-800">💡 Arsip Kartu Refleksi "Aha! Ternyata..."</div>
+          ${[
+            { title: 'Pos L-08 • Simulasi "Apa Jadinya Jika..."', ref: state.l08.reflectionText, mood: state.l08.reflectionMood },
+            { title: 'Pos L-09 • Lab Dekomposisi Bangun Gabungan', ref: state.l09.reflectionText, mood: state.l09.reflectionMood },
+            { title: 'Pos L-10 • Mode "Detektif Kesalahan"', ref: state.l10.reflectionText, mood: state.l10.reflectionMood }
+          ].map(item => `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-xs font-extrabold text-emerald-700">${item.title}</span>
+                <span class="text-xs font-bold bg-white px-2.5 py-0.5 rounded-full border">${item.mood || 'Belum diisi'}</span>
+              </div>
+              <p class="text-xs text-slate-700 italic">"${item.ref || 'Belum ada catatan refleksi.'}"</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      openModal('modal-summary');
+    }
+
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      closeModal('modal-reset');
+      playPop();
+      showToast('Progres L-08 s.d. L-10 berhasil direset!', 'info');
+      initApp();
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI
+    // =========================================================================
+    function initApp() {
+      document.getElementById('btn-mute').textContent = state.soundMuted ? '🔇' : '🔊';
+      renderNav();
+      const target = [8, 9, 10].includes(state.currentScreen) ? state.currentScreen : 8;
+      document.querySelectorAll('.screen-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`screen-${target}`).classList.remove('hidden');
+      if (target === 8) renderL08();
+      if (target === 9) renderL09();
+      if (target === 10) renderL10();
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(b => {
+      b.addEventListener('click', e => { if (e.target === b) b.classList.add('hidden'); });
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
